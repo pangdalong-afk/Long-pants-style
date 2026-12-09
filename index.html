@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>胖达龙类目 · 特别开款</title>
+<style>
+:root{
+  --ink:#0F1519; --sub:#5C666D; --line:#E4E8EA; --bg:#F6F7F6; --card:#fff;
+  --knit:#0E7C5A; --woven:#23406E; --linen:#A4562A; --accent:#0E7C5A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{display:flex;align-items:flex-start}
+
+/* ---------------- 左侧导航 ---------------- */
+.side{position:sticky;top:0;height:100vh;flex:0 0 258px;width:258px;
+  background:#fff;border-right:1px solid var(--line);padding:26px 18px 20px;
+  display:flex;flex-direction:column;gap:22px;overflow-y:auto;z-index:30}
+.brand{font-size:19px;font-weight:800;line-height:1.35;letter-spacing:.01em}
+.brand span{display:block;font-size:12px;font-weight:600;color:#96A1A7;letter-spacing:.14em;
+  margin-top:6px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav .lbl{font-size:11px;font-weight:800;letter-spacing:.14em;color:#A6B1B6;margin:0 0 8px 2px}
+.nav a{display:flex;align-items:baseline;gap:9px;padding:10px 10px;border-radius:9px;
+  font-size:15px;color:#2B373E;transition:.15s}
+.nav a:hover{background:#F2F5F4}
+.nav a.on{background:#EAF3EF;color:#0B5F45;font-weight:700}
+.nav a i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#A6B1B6;
+  min-width:16px}
+.nav a b{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#96A1A7;
+  font-weight:700}
+
+.qbox{margin-top:auto;border-top:1px solid var(--line);padding-top:18px}
+.qbox .qt{font-size:15px;font-weight:800;letter-spacing:.02em}
+.qbox .qd{margin:8px 0 12px;font-size:12.5px;line-height:1.75;color:#6C787F}
+.qbox .qd b{color:#16241D;background:#EAF3EF;border-radius:4px;padding:1px 5px;font-weight:800}
+.qbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--accent);color:#fff;border-radius:10px;padding:12px 14px;
+  font-size:15px;font-weight:800;transition:.15s}
+.qbtn:hover{background:#0B6448}
+.qbtn span{transition:transform .15s}
+.qbtn:hover span{transform:translateX(3px)}
+.qhint{margin:10px 0 0;font-size:11.5px;line-height:1.7;color:#9CA7AD}
+.side .sfoot{margin-top:14px;font-size:11px;color:#B3BCC1;letter-spacing:.04em}
+
+/* ---------------- 主区 ---------------- */
+main{flex:1;min-width:0;padding:0 0 40px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;
+  padding:14px 30px;background:rgba(246,247,246,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.topbar h1{margin:0;font-size:16px;font-weight:800;letter-spacing:.01em}
+.topbar .mini{margin-left:auto;font-size:13px;color:var(--sub)}
+.mobq{display:none}
+
+.hero{padding:34px 30px 8px;max-width:1500px}
+.hero h2{margin:0;font-size:clamp(26px,3.2vw,40px);line-height:1.16;letter-spacing:-.02em;font-weight:800}
+.hero p{margin:12px 0 0;font-size:16px;color:var(--sub);max-width:820px}
+.rules{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.rule{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);
+  border-radius:11px;padding:9px 14px;font-size:14.5px;color:#28323A}
+.rule i{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#fff;
+  background:var(--ink);padding:2px 8px;border-radius:5px}
+
+.grp{max-width:1500px;margin:0 auto;padding:38px 30px 6px}
+.ghead{display:flex;align-items:flex-end;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.gidx{font-family:ui-monospace,Menlo,monospace;font-size:38px;line-height:.88;font-weight:700;color:#C9D2D5}
+.gtitle{font-size:clamp(21px,2.4vw,30px);font-weight:800;letter-spacing:-.01em;margin:0}
+.gmeta{margin-left:auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;color:#fff;white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:22px 16px;margin-top:24px}
+
+/* ---------------- 卡片：只有图 + 编号 ---------------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:9px 9px 11px;
+  transition:box-shadow .18s,border-color .18s}
+.card:hover{box-shadow:0 14px 34px rgba(15,21,25,.10);border-color:#D3DCDF}
+.pic{position:relative;margin:0;overflow:hidden;border-radius:10px;
+  background:#EFF1F1;cursor:zoom-in;padding-bottom:133.33%;height:0}
+.pic img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;
+  object-position:center;display:block}
+.pic .idx{position:absolute;left:9px;top:9px;font-family:ui-monospace,Menlo,monospace;font-size:16px;
+  font-weight:800;letter-spacing:.08em;color:#fff;background:rgba(15,21,25,.88);
+  padding:4px 10px;border-radius:7px}
+.pic .hint{position:absolute;right:9px;bottom:9px;font-size:11.5px;color:#fff;
+  background:rgba(15,21,25,.62);padding:3px 8px;border-radius:6px;opacity:0;transition:.2s}
+.pic:hover .hint{opacity:1}
+.lens{position:absolute;width:186px;height:186px;border-radius:10px;pointer-events:none;opacity:0;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.95),0 0 0 1px rgba(15,21,25,.35),0 16px 36px rgba(15,21,25,.38);
+  background-repeat:no-repeat;background-color:#fff;transition:opacity .12s;z-index:3}
+.lens.on{opacity:1}
+
+.cap{display:flex;align-items:center;gap:8px;margin:10px 3px 1px}
+.cap .no{font-family:ui-monospace,Menlo,monospace;font-size:19px;font-weight:800;letter-spacing:.08em;
+  cursor:pointer;padding:1px 2px;border-radius:4px;transition:.15s}
+.cap .no:hover{background:#EAF3EF;color:#0B5F45}
+.cap .pg{margin-left:auto;font-size:11.5px;color:#A6B1B6}
+
+.gfoot{max-width:1500px;margin:26px auto 0;padding:16px 30px 34px;display:flex;justify-content:space-between;
+  gap:14px;font-size:12.5px;color:#95A1A7;border-top:1px solid var(--line)}
+
+.disc{max-width:1500px;margin:0 auto;padding:0 30px 36px;
+  font-size:11px;line-height:1.95;color:#B0B9BE}
+.disc h6{margin:0 0 6px;font-size:11px;font-weight:700;color:#A6B0B5;letter-spacing:.06em}
+.disc p{margin:0}
+.disc p b{font-weight:700;color:#9CA7AD}
+
+/* ---------------- 大图 ---------------- */
+.lb{position:fixed;inset:0;background:rgba(9,12,14,.95);z-index:100;display:none;
+  flex-direction:column;align-items:center;justify-content:center;touch-action:none}
+.lb.on{display:flex}
+.lb .stage{position:absolute;inset:56px 0 66px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lb img{max-width:96vw;max-height:100%;will-change:transform;cursor:grab;user-select:none}
+.lb img.drag{cursor:grabbing}
+.lb .cap2{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#fff;font-size:14px;letter-spacing:.04em}
+.lb .cap2 b{font-family:ui-monospace,Menlo,monospace;font-size:17px}
+.lb .cap2 span{color:#9AA6AC;margin-left:12px}
+.lb .x{position:absolute;top:16px;right:20px;width:42px;height:42px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+.lb .zoom{position:absolute;top:16px;left:20px;display:flex;gap:8px}
+.lb .zoom button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);
+  color:#fff;font-size:18px;cursor:pointer;font-family:inherit}
+.lb .nav2{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:70px;border:0;
+  background:rgba(255,255,255,.10);color:#fff;font-size:24px;cursor:pointer;border-radius:10px}
+.lb .nav2.prev{left:14px}
+.lb .nav2.next{right:14px}
+
+.toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+  font-size:14px;font-weight:600;padding:11px 20px;border-radius:999px;z-index:120;opacity:0;
+  pointer-events:none;transition:.22s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------------- 窄屏 ---------------- */
+@media(max-width:1024px){
+  .wrap{display:block}
+  .side{position:static;height:auto;width:auto;flex:none;border-right:0;border-bottom:1px solid var(--line);
+    padding:14px 16px;gap:12px}
+  .brand{font-size:16px}
+  .brand span{display:none}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}
+  .nav .lbl{display:none}
+  .nav a{padding:7px 11px;font-size:13.5px;white-space:nowrap;border:1px solid var(--line);border-radius:999px}
+  .nav a b{display:none}
+  .qbox{margin-top:0;border-top:0;padding-top:0}
+  .qbox .qd,.qhint,.side .sfoot{display:none}
+  .qbtn{padding:11px 14px;font-size:14px}
+  .topbar{padding:11px 16px}
+  .topbar h1{font-size:14px}
+  .hero{padding:24px 16px 4px}
+  .grp{padding:26px 16px 4px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px 11px}
+  .card{padding:7px 7px 9px;border-radius:12px}
+  .cap .no{font-size:16px}
+  .cap .pg{display:none}
+  .gfoot{padding:14px 16px 30px;flex-direction:column}
+  .disc{padding:0 16px 30px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="brand">胖达龙类目<br>特别开款<span>PANDALONG · 57 STYLES</span></div>
+
+    <nav class="nav">
+      <p class="lbl">款式目录</p>
+      <a href="#g-fashion" data-t="g-fashion"><i>01</i>时尚运动长裤<b>35</b></a>
+      <a href="#g-train" data-t="g-train"><i>02</i>训练运动长裤<b>2</b></a>
+      <a href="#g-linen" data-t="g-linen"><i>03</i>亚麻 / 仿亚麻<b>20</b></a>
+    </nav>
+
+    <div class="qbox">
+      <div class="qt">问卷提交</div>
+      <p class="qd">看图时记住 <b>图片编号</b> 和你要开的 <b>SPU</b>，点下面按钮到问卷里填这两项。</p>
+      <a class="qbtn" href="https://seller.kuajingmaihuo.com/questionnaire?surveyId=244535225837"
+         target="_blank" rel="noopener">去填写问卷 <span>→</span></a>
+      <p class="qhint">问卷要填两项：① 图片编号（如 023）　② 对应 SPU</p>
+      <div class="sfoot">共 57 款 · 编号 001–057</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <h1>胖达龙类目 · 特别开款</h1>
+      <span class="mini">鼠标停留看面料 · 点图看大图 · 点编号复制</span>
+      <a class="qbtn mobq" href="https://seller.kuajingmaihuo.com/questionnaire?surveyId=244535225837"
+         target="_blank" rel="noopener">问卷提交 <span>→</span></a>
+    </div>
+
+    <section class="hero">
+      <h2>57 款开款合集</h2>
+      <p>编号 001–057，鼠标停在图上即方块放大，看清织纹与面料细节。开出同款后，把图片编号和 SPU 填到问卷里。</p>
+      <div class="rules">
+        <div class="rule"><i>运动长裤</i>梭织，氨纶含量 ≤ 10%（不做针织）</div>
+        <div class="rule"><i>亚麻长裤</i>亚麻或仿亚麻面料</div>
+        <div class="rule"><i>全部</i>不得有 2 个及以上翻盖口袋</div>
+      </div>
+    </section>
+
+<section class="grp" id="g-fashion">
+  <div class="ghead">
+    <div class="gidx mono">01</div>
+    <h2 class="gtitle">时尚运动长裤</h2>
+    <div class="gmeta">
+      <span class="tag" style="background:#0E7C5A">梭织</span>
+      <span class="tag" style="background:#0F1519">001–035</span>
+      <span class="tag" style="background:#8A959B">第 1–4 页</span>
+      <span class="tag" style="background:#8A959B">35 款</span>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="card" data-no="001">
+  <figure class="pic" data-no="001">
+    <img src="assets/thumb/001.webp" alt="编号 001 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">001</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">001</span><span class="pg">原稿第 1 页</span></div>
+</article>
+    <article class="card" data-no="002">
+  <figure class="pic" data-no="002">
+    <img src="assets/thumb/002.webp" alt="编号 002 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">002</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">002</span><span class="pg">原稿第 1 页</span></div>
+</article>
+    <article class="card" data-no="003">
+  <figure class="pic" data-no="003">
+    <img src="assets/thumb/003.webp" alt="编号 003 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">003</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">003</span><span class="pg">原稿第 1 页</span></div>
+</article>
+    <article class="card" data-no="004">
+  <figure class="pic" data-no="004">
+    <img src="assets/thumb/004.webp" alt="编号 004 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">004</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">004</span><span class="pg">原稿第 1 页</span></div>
+</article>
+    <article class="card" data-no="005">
+  <figure class="pic" data-no="005">
+    <img src="assets/thumb/005.webp" alt="编号 005 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">005</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">005</span><span class="pg">原稿第 1 页</span></div>
+</article>
+    <article class="card" data-no="006">
+  <figure class="pic" data-no="006">
+    <img src="assets/thumb/006.webp" alt="编号 006 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">006</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">006</span><span class="pg">原稿第 1 页</span></div>
+</article>
+    <article class="card" data-no="007">
+  <figure class="pic" data-no="007">
+    <img src="assets/thumb/007.webp" alt="编号 007 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">007</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">007</span><span class="pg">原稿第 1 页</span></div>
+</article>
+    <article class="card" data-no="008">
+  <figure class="pic" data-no="008">
+    <img src="assets/thumb/008.webp" alt="编号 008 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">008</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">008</span><span class="pg">原稿第 1 页</span></div>
+</article>
+    <article class="card" data-no="009">
+  <figure class="pic" data-no="009">
+    <img src="assets/thumb/009.webp" alt="编号 009 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">009</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">009</span><span class="pg">原稿第 1 页</span></div>
+</article>
+    <article class="card" data-no="010">
+  <figure class="pic" data-no="010">
+    <img src="assets/thumb/010.webp" alt="编号 010 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">010</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">010</span><span class="pg">原稿第 1 页</span></div>
+</article>
+    <article class="card" data-no="011">
+  <figure class="pic" data-no="011">
+    <img src="assets/thumb/011.webp" alt="编号 011 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">011</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">011</span><span class="pg">原稿第 2 页</span></div>
+</article>
+    <article class="card" data-no="012">
+  <figure class="pic" data-no="012">
+    <img src="assets/thumb/012.webp" alt="编号 012 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">012</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">012</span><span class="pg">原稿第 2 页</span></div>
+</article>
+    <article class="card" data-no="013">
+  <figure class="pic" data-no="013">
+    <img src="assets/thumb/013.webp" alt="编号 013 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">013</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">013</span><span class="pg">原稿第 2 页</span></div>
+</article>
+    <article class="card" data-no="014">
+  <figure class="pic" data-no="014">
+    <img src="assets/thumb/014.webp" alt="编号 014 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">014</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">014</span><span class="pg">原稿第 2 页</span></div>
+</article>
+    <article class="card" data-no="015">
+  <figure class="pic" data-no="015">
+    <img src="assets/thumb/015.webp" alt="编号 015 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">015</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">015</span><span class="pg">原稿第 2 页</span></div>
+</article>
+    <article class="card" data-no="016">
+  <figure class="pic" data-no="016">
+    <img src="assets/thumb/016.webp" alt="编号 016 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">016</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">016</span><span class="pg">原稿第 2 页</span></div>
+</article>
+    <article class="card" data-no="017">
+  <figure class="pic" data-no="017">
+    <img src="assets/thumb/017.webp" alt="编号 017 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">017</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">017</span><span class="pg">原稿第 2 页</span></div>
+</article>
+    <article class="card" data-no="018">
+  <figure class="pic" data-no="018">
+    <img src="assets/thumb/018.webp" alt="编号 018 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">018</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">018</span><span class="pg">原稿第 2 页</span></div>
+</article>
+    <article class="card" data-no="019">
+  <figure class="pic" data-no="019">
+    <img src="assets/thumb/019.webp" alt="编号 019 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">019</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">019</span><span class="pg">原稿第 2 页</span></div>
+</article>
+    <article class="card" data-no="020">
+  <figure class="pic" data-no="020">
+    <img src="assets/thumb/020.webp" alt="编号 020 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">020</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">020</span><span class="pg">原稿第 2 页</span></div>
+</article>
+    <article class="card" data-no="021">
+  <figure class="pic" data-no="021">
+    <img src="assets/thumb/021.webp" alt="编号 021 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">021</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">021</span><span class="pg">原稿第 3 页</span></div>
+</article>
+    <article class="card" data-no="022">
+  <figure class="pic" data-no="022">
+    <img src="assets/thumb/022.webp" alt="编号 022 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">022</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">022</span><span class="pg">原稿第 3 页</span></div>
+</article>
+    <article class="card" data-no="023">
+  <figure class="pic" data-no="023">
+    <img src="assets/thumb/023.webp" alt="编号 023 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">023</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">023</span><span class="pg">原稿第 3 页</span></div>
+</article>
+    <article class="card" data-no="024">
+  <figure class="pic" data-no="024">
+    <img src="assets/thumb/024.webp" alt="编号 024 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">024</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">024</span><span class="pg">原稿第 3 页</span></div>
+</article>
+    <article class="card" data-no="025">
+  <figure class="pic" data-no="025">
+    <img src="assets/thumb/025.webp" alt="编号 025 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">025</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">025</span><span class="pg">原稿第 3 页</span></div>
+</article>
+    <article class="card" data-no="026">
+  <figure class="pic" data-no="026">
+    <img src="assets/thumb/026.webp" alt="编号 026 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">026</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">026</span><span class="pg">原稿第 3 页</span></div>
+</article>
+    <article class="card" data-no="027">
+  <figure class="pic" data-no="027">
+    <img src="assets/thumb/027.webp" alt="编号 027 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">027</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">027</span><span class="pg">原稿第 3 页</span></div>
+</article>
+    <article class="card" data-no="028">
+  <figure class="pic" data-no="028">
+    <img src="assets/thumb/028.webp" alt="编号 028 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">028</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">028</span><span class="pg">原稿第 3 页</span></div>
+</article>
+    <article class="card" data-no="029">
+  <figure class="pic" data-no="029">
+    <img src="assets/thumb/029.webp" alt="编号 029 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">029</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">029</span><span class="pg">原稿第 3 页</span></div>
+</article>
+    <article class="card" data-no="030">
+  <figure class="pic" data-no="030">
+    <img src="assets/thumb/030.webp" alt="编号 030 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">030</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">030</span><span class="pg">原稿第 3 页</span></div>
+</article>
+    <article class="card" data-no="031">
+  <figure class="pic" data-no="031">
+    <img src="assets/thumb/031.webp" alt="编号 031 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">031</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">031</span><span class="pg">原稿第 4 页</span></div>
+</article>
+    <article class="card" data-no="032">
+  <figure class="pic" data-no="032">
+    <img src="assets/thumb/032.webp" alt="编号 032 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">032</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">032</span><span class="pg">原稿第 4 页</span></div>
+</article>
+    <article class="card" data-no="033">
+  <figure class="pic" data-no="033">
+    <img src="assets/thumb/033.webp" alt="编号 033 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">033</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">033</span><span class="pg">原稿第 4 页</span></div>
+</article>
+    <article class="card" data-no="034">
+  <figure class="pic" data-no="034">
+    <img src="assets/thumb/034.webp" alt="编号 034 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">034</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">034</span><span class="pg">原稿第 4 页</span></div>
+</article>
+    <article class="card" data-no="035">
+  <figure class="pic" data-no="035">
+    <img src="assets/thumb/035.webp" alt="编号 035 款式图" loading="lazy" decoding="async"
+         width="1824" height="2304">
+    <span class="idx">035</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">035</span><span class="pg">原稿第 4 页</span></div>
+</article>
+  </div>
+  <div class="gfoot"><span>时尚运动长裤</span><span>001–035 · 35 款 · 第 1–4 页 · 梭织</span></div>
+</section>
+<section class="grp" id="g-train">
+  <div class="ghead">
+    <div class="gidx mono">02</div>
+    <h2 class="gtitle">训练运动长裤</h2>
+    <div class="gmeta">
+      <span class="tag" style="background:#23406E">梭织</span>
+      <span class="tag" style="background:#0F1519">036–037</span>
+      <span class="tag" style="background:#8A959B">第 5 页</span>
+      <span class="tag" style="background:#8A959B">2 款</span>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="card" data-no="036">
+  <figure class="pic" data-no="036">
+    <img src="assets/thumb/036.webp" alt="编号 036 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">036</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">036</span><span class="pg">原稿第 5 页</span></div>
+</article>
+    <article class="card" data-no="037">
+  <figure class="pic" data-no="037">
+    <img src="assets/thumb/037.webp" alt="编号 037 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">037</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">037</span><span class="pg">原稿第 5 页</span></div>
+</article>
+  </div>
+  <div class="gfoot"><span>训练运动长裤</span><span>036–037 · 2 款 · 第 5 页 · 梭织</span></div>
+</section>
+<section class="grp" id="g-linen">
+  <div class="ghead">
+    <div class="gidx mono">03</div>
+    <h2 class="gtitle">亚麻 / 仿亚麻长裤</h2>
+    <div class="gmeta">
+      <span class="tag" style="background:#A4562A">亚麻</span>
+      <span class="tag" style="background:#0F1519">038–057</span>
+      <span class="tag" style="background:#8A959B">第 6–8 页</span>
+      <span class="tag" style="background:#8A959B">20 款</span>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="card" data-no="038">
+  <figure class="pic" data-no="038">
+    <img src="assets/thumb/038.webp" alt="编号 038 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">038</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">038</span><span class="pg">原稿第 6 页</span></div>
+</article>
+    <article class="card" data-no="039">
+  <figure class="pic" data-no="039">
+    <img src="assets/thumb/039.webp" alt="编号 039 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">039</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">039</span><span class="pg">原稿第 6 页</span></div>
+</article>
+    <article class="card" data-no="040">
+  <figure class="pic" data-no="040">
+    <img src="assets/thumb/040.webp" alt="编号 040 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">040</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">040</span><span class="pg">原稿第 6 页</span></div>
+</article>
+    <article class="card" data-no="041">
+  <figure class="pic" data-no="041">
+    <img src="assets/thumb/041.webp" alt="编号 041 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">041</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">041</span><span class="pg">原稿第 6 页</span></div>
+</article>
+    <article class="card" data-no="042">
+  <figure class="pic" data-no="042">
+    <img src="assets/thumb/042.webp" alt="编号 042 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">042</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">042</span><span class="pg">原稿第 6 页</span></div>
+</article>
+    <article class="card" data-no="043">
+  <figure class="pic" data-no="043">
+    <img src="assets/thumb/043.webp" alt="编号 043 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">043</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">043</span><span class="pg">原稿第 6 页</span></div>
+</article>
+    <article class="card" data-no="044">
+  <figure class="pic" data-no="044">
+    <img src="assets/thumb/044.webp" alt="编号 044 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">044</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">044</span><span class="pg">原稿第 6 页</span></div>
+</article>
+    <article class="card" data-no="045">
+  <figure class="pic" data-no="045">
+    <img src="assets/thumb/045.webp" alt="编号 045 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">045</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">045</span><span class="pg">原稿第 6 页</span></div>
+</article>
+    <article class="card" data-no="046">
+  <figure class="pic" data-no="046">
+    <img src="assets/thumb/046.webp" alt="编号 046 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">046</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">046</span><span class="pg">原稿第 6 页</span></div>
+</article>
+    <article class="card" data-no="047">
+  <figure class="pic" data-no="047">
+    <img src="assets/thumb/047.webp" alt="编号 047 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">047</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">047</span><span class="pg">原稿第 6 页</span></div>
+</article>
+    <article class="card" data-no="048">
+  <figure class="pic" data-no="048">
+    <img src="assets/thumb/048.webp" alt="编号 048 款式图" loading="lazy" decoding="async"
+         width="2048" height="2048">
+    <span class="idx">048</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">048</span><span class="pg">原稿第 7 页</span></div>
+</article>
+    <article class="card" data-no="049">
+  <figure class="pic" data-no="049">
+    <img src="assets/thumb/049.webp" alt="编号 049 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">049</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">049</span><span class="pg">原稿第 7 页</span></div>
+</article>
+    <article class="card" data-no="050">
+  <figure class="pic" data-no="050">
+    <img src="assets/thumb/050.webp" alt="编号 050 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">050</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">050</span><span class="pg">原稿第 7 页</span></div>
+</article>
+    <article class="card" data-no="051">
+  <figure class="pic" data-no="051">
+    <img src="assets/thumb/051.webp" alt="编号 051 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">051</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">051</span><span class="pg">原稿第 7 页</span></div>
+</article>
+    <article class="card" data-no="052">
+  <figure class="pic" data-no="052">
+    <img src="assets/thumb/052.webp" alt="编号 052 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">052</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">052</span><span class="pg">原稿第 7 页</span></div>
+</article>
+    <article class="card" data-no="053">
+  <figure class="pic" data-no="053">
+    <img src="assets/thumb/053.webp" alt="编号 053 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">053</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">053</span><span class="pg">原稿第 7 页</span></div>
+</article>
+    <article class="card" data-no="054">
+  <figure class="pic" data-no="054">
+    <img src="assets/thumb/054.webp" alt="编号 054 款式图" loading="lazy" decoding="async"
+         width="1760" height="2368">
+    <span class="idx">054</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">054</span><span class="pg">原稿第 7 页</span></div>
+</article>
+    <article class="card" data-no="055">
+  <figure class="pic" data-no="055">
+    <img src="assets/thumb/055.webp" alt="编号 055 款式图" loading="lazy" decoding="async"
+         width="2176" height="1920">
+    <span class="idx">055</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">055</span><span class="pg">原稿第 7 页</span></div>
+</article>
+    <article class="card" data-no="056">
+  <figure class="pic" data-no="056">
+    <img src="assets/thumb/056.webp" alt="编号 056 款式图" loading="lazy" decoding="async"
+         width="2112" height="1984">
+    <span class="idx">056</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">056</span><span class="pg">原稿第 7 页</span></div>
+</article>
+    <article class="card" data-no="057">
+  <figure class="pic" data-no="057">
+    <img src="assets/thumb/057.webp" alt="编号 057 款式图" loading="lazy" decoding="async"
+         width="750" height="750">
+    <span class="idx">057</span>
+    <span class="hint">点击看大图</span>
+    <div class="lens"></div>
+  </figure>
+  <div class="cap"><span class="no" title="点击复制编号">057</span><span class="pg">原稿第 8 页</span></div>
+</article>
+  </div>
+  <div class="gfoot"><span>亚麻 / 仿亚麻长裤</span><span>038–057 · 20 款 · 第 6–8 页 · 亚麻 / 仿亚麻</span></div>
+</section>
+
+    <div class="gfoot">
+      <span>胖达龙类目 · 特别开款 · 57 款</span>
+      <span>001–035 时尚运动 · 036–037 训练运动 · 038–057 亚麻</span>
+    </div>
+
+    <div class="disc">
+      <h6>免责声明</h6>
+      <p><b>使用范围：</b>本资料为个人经验分享，仅供内部学习与参考，严禁外传。</p>
+      <p><b>知识产权：</b>文中涉及的所有商品设计、外观、功能、品牌 Logo 及图案等，其知识产权均归原合法权利人所有，此处仅作行业热款与趋势分析参考，请安全开发款式。</p>
+      <p><b>侵权提示：</b>请勿直接套用、抄袭相关设计或未经授权使用他人 Logo。如需使用，请自行联系权利人获取授权。若因侵权引发法律纠纷，责任由使用者自行承担。</p>
+      <p><b>免责条款：</b>本资料仅供方向性参考，编者不对因使用本资料内容所产生的任何后果承担法律责任。</p>
+    </div>
+  </main>
+</div>
+
+<div class="lb" id="lb">
+  <div class="stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="zoom"><button id="zin">+</button><button id="zout">−</button><button id="zreset">⤾</button></div>
+  <button class="x" id="lbClose">×</button>
+  <button class="nav2 prev" id="lbPrev">‹</button>
+  <button class="nav2 next" id="lbNext">›</button>
+  <div class="cap2"><b id="lbNo">001</b><span id="lbMeta"></span></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [{"no":"001","cat":"fashion","slide":1,"w":1760,"h":2368},{"no":"002","cat":"fashion","slide":1,"w":1760,"h":2368},{"no":"003","cat":"fashion","slide":1,"w":1760,"h":2368},{"no":"004","cat":"fashion","slide":1,"w":1760,"h":2368},{"no":"005","cat":"fashion","slide":1,"w":1760,"h":2368},{"no":"006","cat":"fashion","slide":1,"w":1760,"h":2368},{"no":"007","cat":"fashion","slide":1,"w":1760,"h":2368},{"no":"008","cat":"fashion","slide":1,"w":1760,"h":2368},{"no":"009","cat":"fashion","slide":1,"w":1760,"h":2368},{"no":"010","cat":"fashion","slide":1,"w":1760,"h":2368},{"no":"011","cat":"fashion","slide":2,"w":1760,"h":2368},{"no":"012","cat":"fashion","slide":2,"w":1760,"h":2368},{"no":"013","cat":"fashion","slide":2,"w":1760,"h":2368},{"no":"014","cat":"fashion","slide":2,"w":1760,"h":2368},{"no":"015","cat":"fashion","slide":2,"w":1760,"h":2368},{"no":"016","cat":"fashion","slide":2,"w":1760,"h":2368},{"no":"017","cat":"fashion","slide":2,"w":1760,"h":2368},{"no":"018","cat":"fashion","slide":2,"w":1760,"h":2368},{"no":"019","cat":"fashion","slide":2,"w":1760,"h":2368},{"no":"020","cat":"fashion","slide":2,"w":1760,"h":2368},{"no":"021","cat":"fashion","slide":3,"w":1760,"h":2368},{"no":"022","cat":"fashion","slide":3,"w":1760,"h":2368},{"no":"023","cat":"fashion","slide":3,"w":1760,"h":2368},{"no":"024","cat":"fashion","slide":3,"w":1760,"h":2368},{"no":"025","cat":"fashion","slide":3,"w":1760,"h":2368},{"no":"026","cat":"fashion","slide":3,"w":1760,"h":2368},{"no":"027","cat":"fashion","slide":3,"w":1760,"h":2368},{"no":"028","cat":"fashion","slide":3,"w":1760,"h":2368},{"no":"029","cat":"fashion","slide":3,"w":1760,"h":2368},{"no":"030","cat":"fashion","slide":3,"w":1760,"h":2368},{"no":"031","cat":"fashion","slide":4,"w":1760,"h":2368},{"no":"032","cat":"fashion","slide":4,"w":1760,"h":2368},{"no":"033","cat":"fashion","slide":4,"w":1760,"h":2368},{"no":"034","cat":"fashion","slide":4,"w":1760,"h":2368},{"no":"035","cat":"fashion","slide":4,"w":1824,"h":2304},{"no":"036","cat":"train","slide":5,"w":1760,"h":2368},{"no":"037","cat":"train","slide":5,"w":1760,"h":2368},{"no":"038","cat":"linen","slide":6,"w":1760,"h":2368},{"no":"039","cat":"linen","slide":6,"w":1760,"h":2368},{"no":"040","cat":"linen","slide":6,"w":1760,"h":2368},{"no":"041","cat":"linen","slide":6,"w":1760,"h":2368},{"no":"042","cat":"linen","slide":6,"w":1760,"h":2368},{"no":"043","cat":"linen","slide":6,"w":1760,"h":2368},{"no":"044","cat":"linen","slide":6,"w":1760,"h":2368},{"no":"045","cat":"linen","slide":6,"w":1760,"h":2368},{"no":"046","cat":"linen","slide":6,"w":1760,"h":2368},{"no":"047","cat":"linen","slide":6,"w":1760,"h":2368},{"no":"048","cat":"linen","slide":7,"w":2048,"h":2048},{"no":"049","cat":"linen","slide":7,"w":1760,"h":2368},{"no":"050","cat":"linen","slide":7,"w":1760,"h":2368},{"no":"051","cat":"linen","slide":7,"w":1760,"h":2368},{"no":"052","cat":"linen","slide":7,"w":1760,"h":2368},{"no":"053","cat":"linen","slide":7,"w":1760,"h":2368},{"no":"054","cat":"linen","slide":7,"w":1760,"h":2368},{"no":"055","cat":"linen","slide":7,"w":2176,"h":1920},{"no":"056","cat":"linen","slide":7,"w":2112,"h":1984},{"no":"057","cat":"linen","slide":8,"w":750,"h":750}];
+const IMG = no => 'assets/img/' + no + '.webp';
+const THUMB = no => 'assets/thumb/' + no + '.webp';
+
+const NAT = {};
+DATA.forEach(d => { NAT[d.no] = d; });
+const ALL = DATA.map(d => d.no);
+
+/* ---------------- toast ---------------- */
+const toastEl = document.getElementById('toast');
+let tTimer;
+function toast(msg){
+  toastEl.textContent = msg; toastEl.classList.add('on');
+  clearTimeout(tTimer); tTimer = setTimeout(() => toastEl.classList.remove('on'), 2000);
+}
+
+/* ---------------- 复制编号 ---------------- */
+async function copyText(txt){
+  try { await navigator.clipboard.writeText(txt); return true; }
+  catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(e2){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+document.addEventListener('click', async e => {
+  const no = e.target.closest('.cap .no');
+  if(!no) return;
+  const v = no.textContent.trim();
+  const ok = await copyText(v);
+  toast(ok ? '已复制编号 ' + v + '，记得配上 SPU' : '复制失败，请手动记下 ' + v);
+});
+
+/* ---------------- 放大镜 ---------------- */
+const ZOOM = 3.4, LENS = 186;
+const canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+const preloaded = new Map();
+
+function ensureFull(no){
+  if(preloaded.has(no)) return;
+  const img = new Image(); img.src = IMG(no);
+  preloaded.set(no, img);
+  if(preloaded.size > 14){
+    const k = preloaded.keys().next().value;
+    if(k !== no) preloaded.delete(k);
+  }
+}
+
+document.addEventListener('mouseover', e => {
+  if(!canHover) return;
+  const fig = e.target.closest('.pic');
+  if(!fig) return;
+  const no = fig.dataset.no;
+  const lens = fig.querySelector('.lens');
+  ensureFull(no);
+  lens.style.backgroundImage = 'url("' + IMG(no) + '")';
+  lens.classList.add('on');
+});
+
+document.addEventListener('mousemove', e => {
+  if(!canHover) return;
+  const fig = e.target.closest('.pic');
+  if(!fig) return;
+  const no = fig.dataset.no;
+  const lens = fig.querySelector('.lens');
+  const d = NAT[no];
+  if(!d || !d.w) return;
+  const r = fig.getBoundingClientRect();
+  if(!r.width || !r.height) return;
+
+  const L = Math.min(LENS, r.width, r.height);
+  lens.style.width = L + 'px'; lens.style.height = L + 'px';
+
+  let x = Math.max(0, Math.min(r.width, e.clientX - r.left));
+  let y = Math.max(0, Math.min(r.height, e.clientY - r.top));
+  lens.style.left = (x - L / 2) + 'px';
+  lens.style.top  = (y - L / 2) + 'px';
+
+  const sc = Math.max(r.width / d.w, r.height / d.h);
+  const W = d.w * sc, H = d.h * sc;
+  const offX = (r.width - W) / 2, offY = (r.height - H) / 2;
+
+  lens.style.backgroundSize = (W * ZOOM) + 'px ' + (H * ZOOM) + 'px';
+  lens.style.backgroundPosition = (L / 2 - (x - offX) * ZOOM) + 'px ' + (L / 2 - (y - offY) * ZOOM) + 'px';
+});
+
+document.addEventListener('mouseout', e => {
+  const fig = e.target.closest('.pic');
+  if(!fig) return;
+  if(fig.contains(e.relatedTarget)) return;
+  fig.querySelector('.lens').classList.remove('on');
+});
+
+/* ---------------- 大图 ---------------- */
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lbImg');
+const lbNo = document.getElementById('lbNo');
+const lbMeta = document.getElementById('lbMeta');
+let sc = 1, tx = 0, ty = 0, curNo = null;
+
+function applyT(){ lbImg.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`; }
+function resetT(){ sc = 1; tx = 0; ty = 0; applyT(); }
+
+const CATNAME = {fashion:'时尚运动长裤', train:'训练运动长裤', linen:'亚麻 / 仿亚麻长裤'};
+
+function openLb(no){
+  const d = NAT[no];
+  if(!d) return;
+  curNo = no;
+  lbImg.src = IMG(no);
+  lbImg.alt = '编号 ' + no;
+  lbNo.textContent = no;
+  lbMeta.textContent = (CATNAME[d.cat] || '') + ' · 原稿第 ' + d.slide + ' 页 · ' +
+    d.w + '×' + d.h + ' 原图';
+  resetT();
+  lb.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb(){
+  lb.classList.remove('on');
+  lbImg.removeAttribute('src');
+  document.body.style.overflow = '';
+  curNo = null;
+}
+function step(dir){
+  if(!curNo) return;
+  const i = ALL.indexOf(curNo);
+  const n = ALL[(i + dir + ALL.length) % ALL.length];
+  openLb(n);
+}
+
+document.addEventListener('click', e => {
+  const fig = e.target.closest('.pic');
+  if(fig && !e.target.closest('.lens')) openLb(fig.dataset.no);
+});
+document.getElementById('lbClose').onclick = closeLb;
+document.getElementById('lbPrev').onclick = e => { e.stopPropagation(); step(-1); };
+document.getElementById('lbNext').onclick = e => { e.stopPropagation(); step(1); };
+lb.addEventListener('click', e => { if(e.target === lb || e.target.id === 'lbStage') closeLb(); });
+
+document.getElementById('zin').onclick = () => { sc = Math.min(5, sc * 1.4); applyT(); };
+document.getElementById('zout').onclick = () => {
+  sc = Math.max(1, sc / 1.4);
+  if(sc === 1){ tx = 0; ty = 0; }
+  applyT();
+};
+document.getElementById('zreset').onclick = resetT;
+
+document.getElementById('lbStage').addEventListener('wheel', e => {
+  e.preventDefault();
+  const prev = sc;
+  sc = Math.max(1, Math.min(5, sc * (e.deltaY < 0 ? 1.14 : 0.88)));
+  if(sc === 1){ tx = 0; ty = 0; }
+  else { tx *= sc / prev; ty *= sc / prev; }
+  applyT();
+}, {passive:false});
+
+let dragging = false, px = 0, py = 0;
+lbImg.addEventListener('pointerdown', e => {
+  if(sc <= 1) return;
+  dragging = true; px = e.clientX; py = e.clientY;
+  lbImg.classList.add('drag'); lbImg.setPointerCapture(e.pointerId);
+});
+lbImg.addEventListener('pointermove', e => {
+  if(!dragging) return;
+  tx += e.clientX - px; ty += e.clientY - py;
+  px = e.clientX; py = e.clientY; applyT();
+});
+lbImg.addEventListener('pointerup', e => {
+  dragging = false; lbImg.classList.remove('drag');
+  try { lbImg.releasePointerCapture(e.pointerId); } catch(err){}
+});
+
+document.addEventListener('keydown', e => {
+  if(!lb.classList.contains('on')) return;
+  if(e.key === 'Escape') closeLb();
+  if(e.key === 'ArrowLeft') step(-1);
+  if(e.key === 'ArrowRight') step(1);
+});
+
+/* ---------------- 导航高亮 ---------------- */
+const links = [...document.querySelectorAll('.nav a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window && secs.length){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+    });
+  }, {rootMargin:'-15% 0px -70% 0px'});
+  secs.forEach(s => io.observe(s));
+}
+</script>
+</body>
+</html>
